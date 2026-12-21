@@ -1,72 +1,176 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Theme: UCSD navy (#182B49) and UCSD blue (#00629B).
+ * Chart tokens are separate from UI tokens so data colors stay consistent.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f6f7f9;
+  --foreground: #0c1626;
+  --card: #ffffff;
+  --card-foreground: #0c1626;
+  --popover: #ffffff;
+  --popover-foreground: #0c1626;
+  --primary: #182b49;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f5;
+  --secondary-foreground: #182b49;
+  --muted: #eef1f5;
+  --muted-foreground: #5f6b7d;
+  --accent: #e8f1f8;
+  --accent-foreground: #00507f;
+  --destructive: #d03b3b;
+  --border: #e3e7ed;
+  --input: #dde2e9;
+  --ring: #00629b;
+  --brand: #00629b;
+  --brand-soft: #e5f0f8;
+
+  /* chart chrome */
+  --chart-grid: #e8ebf0;
+  --chart-axis: #c9d0da;
+  --chart-tick: #8792a3;
+  --chart-surface: #ffffff;
+
+  /* categorical series (fixed order) */
+  --series-1: #00629b;
+  --series-2: #e5772e;
+  --series-3: #1baf7a;
+  --series-4: #8b7fd9;
+  --series-5: #d64545;
+  --series-6: #c98500;
+  --series-7: #e87ba4;
+  --series-8: #0b8a0b;
+
+  /* grades A..F diverging around a neutral C, P/NP violet */
+  --grade-a: #00629b;
+  --grade-b: #5ea5d6;
+  --grade-c: #c2c8d1;
+  --grade-d: #f0a18c;
+  --grade-f: #d64545;
+  --grade-p: #9a8fe0;
+  --grade-np: #5446b8;
+
+  /* likert: strongly agree .. strongly disagree */
+  --likert-1: #00629b;
+  --likert-2: #82b9df;
+  --likert-3: #d5dae1;
+  --likert-4: #f2aa96;
+  --likert-5: #d64545;
+
+  --ink-on-light: #0b1220;
+  --ink-on-neutral: #0b1220;
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 220.9 39.3% 11%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 14.3% 95.9%;
-    --secondary-foreground: 220.9 39.3% 11%;
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
-    --accent: 220 14.3% 95.9%;
-    --accent-foreground: 220.9 39.3% 11%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+.dark {
+  --background: #08101d;
+  --foreground: #e7ecf4;
+  --card: #0e182a;
+  --card-foreground: #e7ecf4;
+  --popover: #111d32;
+  --popover-foreground: #e7ecf4;
+  --primary: #4ea4dc;
+  --primary-foreground: #06121f;
+  --secondary: #16233a;
+  --secondary-foreground: #e7ecf4;
+  --muted: #16233a;
+  --muted-foreground: #8d9ab0;
+  --accent: #15294a;
+  --accent-foreground: #9fd0f2;
+  --destructive: #e66767;
+  --border: #1c2a42;
+  --input: #22324e;
+  --ring: #4ea4dc;
+  --brand: #4ea4dc;
+  --brand-soft: #12253f;
+
+  --chart-grid: #1a273d;
+  --chart-axis: #2a3a57;
+  --chart-tick: #6f7d94;
+  --chart-surface: #0e182a;
+
+  --series-1: #3f9ddb;
+  --series-2: #f0a35c;
+  --series-3: #22b884;
+  --series-4: #9a8fe9;
+  --series-5: #e66767;
+  --series-6: #d9a21c;
+  --series-7: #e5799f;
+  --series-8: #2fb02f;
+
+  --grade-a: #3f9ddb;
+  --grade-b: #8cc5ec;
+  --grade-c: #5b6678;
+  --grade-d: #f0a18c;
+  --grade-f: #e66767;
+  --grade-p: #a69cf0;
+  --grade-np: #6d60d9;
+
+  --likert-1: #3f9ddb;
+  --likert-2: #8cc5ec;
+  --likert-3: #4a5568;
+  --likert-4: #f0a18c;
+  --likert-5: #e66767;
+
+  --ink-on-light: #0b1220;
+  --ink-on-neutral: #ffffff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
   }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hover dimming for segmented marks: hovering one segment fades its siblings. */
+.seg-group:hover > .seg {
+  opacity: 0.45;
+}
+.seg-group > .seg:hover {
+  opacity: 1;
 }
